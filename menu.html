@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy Bites | Flip Book Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+<header class="menu-header">
+    <h1>YUMMY BITES</h1>
+    <p>Vintage Restaurant • Good Food, delicious Food,Good Memories</p>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="menu.html">MENU</a>
+        <a href="cart.html">CART</a>
+    </nav>
+</header>
+
+<main>
+    <h2 class="menu-title">Our Vintage Menu Book</h2>
+    <p class="menu-subtitle">Turn the pages and discover our delicious menu!</p>
+
+    <div class="book-container">
+        <button class="book-arrow" onclick="previousPage()">❮</button>
+
+        <div class="book" id="menuBook">
+            <div class="book-page" id="leftPage"></div>
+            <div class="book-page" id="rightPage"></div>
+        </div>
+
+        <button class="book-arrow" onclick="nextPage()">❯</button>
+    </div>
+
+    <p id="pageNumber">Page 1</p>
+    <div class="book-controls">
+        <button onclick="previousPage()">Previous</button>
+        <button onclick="nextPage()">Next Page</button>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

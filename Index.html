@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yummy Bites | Vintage Restaurant</title>1
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+:root {
+--cream:#f5e8ce;
+--brown:#49301f;
+--dark:#2c1b12;
+--orange:#a84d24;
+--gold:#c59a50;
+}
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+body {
+background:var(--cream);
+color:var(--brown);
+font-family:'Poppins',sans-serif;
+}
+/* SIGN IN */
+#loginScreen {
+position:fixed;
+inset:0;
+z-index:999;
+background:linear-gradient(135deg,#2c1b12,#70452b);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+.login-box {
+width:100%;
+max-width:380px;
+background:#f5e8ce;
+padding:35px 25px;
+text-align:center;
+border:5px double #c59a50;
+border-radius:12px;
+box-shadow:0 10px 35px #0008;
+animation:appear 1s ease;
+}
+@keyframes appear {
+from {opacity:0;transform:translateY(40px);}
+to {opacity:1;transform:translateY(0);}
+}
+.burger-logo {
+font-size:75px;
+animation:bounce 2s infinite;
+}
+@keyframes bounce {
+0%,100% {transform:translateY(0);}
+50% {transform:translateY(-10px);}
+}
+.login-box h1 {
+font-family:'Playfair Display',serif;
+font-size:32px;
+letter-spacing:3px;
+color:#49301f;
+margin:10px 0;
+}
+.login-box p {
+font-size:13px;
+margin-bottom:20px;
+}
+.login-box input {
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #b99b70;
+border-radius:5px;
+font-size:14px;
+}
+.login-box button {
+width:100%;
+padding:13px;
+margin-top:15px;
+background:#a84d24;
+color:white;
+border:none;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+}
+.login-box button:hover {
+background:#2c1b12;
+}
+.login-message {
+font-size:12px;
+color:#a84d24;
+margin-top:12px;
+}
+/* HEADER */
+header {
+background:var(--dark);
+color:var(--cream);
+text-align:center;
+padding:35px 15px;
+border-bottom:5px double var(--gold);
+}
+
+header h1 {
+font-family:'Playfair Display',serif;
+font-size:42px;
+letter-spacing:3px;
+}
+
+header p {
+margin-top:8px;
+color:#e5c58c;
+}
+
+nav {
+background:var(--brown);
+padding:15px 5px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav a {
+color:var(--cream);
+text-decoration:none;
+margin:7px;
+font-size:13px;
+font-weight:bold;
+}
+
+nav a:hover {
+color:var(--gold);
+}
+
+.hero {
+text-align:center;
+padding:45px 20px;
+background:#e9d5b0;
+}
+
+.hero h2 {
+font-family:'Playfair Display',serif;
+font-size:32px;
+}
+
+.hero p {
+margin:12px 0;
+}
+
+.hero img {
+width:100%;
+max-width:650px;
+height:280px;
+object-fit:cover;
+border:7px solid white;
+outline:2px solid var(--gold);
+margin-top:20px;
+}
+
+.section {
+padding:35px 18px;
+max-width:1200px;
+margin:auto;
+}
+
+.section-title {
+text-align:center;
+font-family:'Playfair Display',serif;
+font-size:29px;
+margin-bottom:25px;
+color:var(--orange);
+}
+
+.menu {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:20px;
+}
+
+.food-card {
+background:#fffaf0;
+border:2px solid var(--gold);
+padding:12px;
+text-align:center;
+box-shadow:4px 5px 0 #c8ad83;
+border-radius:5px;
+}
+
+.food-card img {
+width:100%;
+height:150px;
+object-fit:cover;
+border:3px solid #e0c69c;
+}
+
+.food-card h3 {
+font-family:'Playfair Display',serif;
+margin:10px 0;
+}
+
+.price {
+color:var(--orange);
+font-weight:bold;
+margin:8px;
+}
+
+button {
+background:var(--orange);
+color:white;
+border:none;
+padding:10px 15px;
+margin:4px;
+cursor:pointer;
+border-radius:3px;
+font-weight:bold;
+}
+
+button:hover {
+background:var(--dark);
+}
+
+.panel {
+background:#fffaf0;
+border:2px solid var(--gold);
+padding:20px;
+max-width:750px;
+margin:auto;
+box-shadow:4px 5px 0 #c8ad83;
+}
+
+.cart-item {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+border-bottom:1px dashed var(--gold);
+padding:12px 0;
+flex-wrap:wrap;
+}
+
+input,select,textarea {
+width:100%;
+padding:12px;
+margin:8px 0 15px;
+background:#fffdf8;
+border:1px solid #b99b70;
+color:var(--brown);
+border-radius:3px;
+}
+
+label {
+font-weight:bold;
+}
+
+.total {
+text-align:right;
+font-size:22px;
+margin-top:15px;
+color:var(--orange);
+}
+
+.location {
+text-align:center;
+line-height:2;
+}
+
+iframe {
+width:100%;
+height:300px;
+border:4px solid var(--gold);
+margin-top:15px;
+}
+
+footer {
+background:var(--dark);
+color:var(--cream);
+text-align:center;
+padding:25px;
+border-top:5px double var(--gold);
+}
+
+footer p {
+margin:5px;
+}
+
+@media(max-width:500px) {
+header h1 {font-size:30px;}
+nav a {display:inline-block;margin:5px;}
+.hero img {height:200px;}
+.cart-item {align-items:flex-start;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIGN IN SCREEN -->
+<div id="loginScreen">
+<div class="login-box">
+
+<div class="burger-logo">🍔</div>
+
+<h1>YUMMY BITES</h1>
+<p>Vintage Restaurant<br>Good Food, Good Memories</p>
+
+<form onsubmit="signIn(event)">
+
+<input type="text" id="username"
+placeholder="Enter Username" required>
+
+<input type="password" id="password"
+placeholder="Enter Password" required>
+
+<button type="submit">SIGN IN</button>
+
+</form>
+
+<div class="login-message" id="loginMessage">
+Welcome to Yummy Bites!
+</div>
+
+</div>
+</div>
+
+<!-- WEBSITE -->
+<header>
+<h1>YUMMY BITES</h1>
+<p>Vintage Restaurant • Good Food, Good Memories</p>
+<p>Est. 2026 | Owner: Harmee Lee</p>
+</header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#foods">MENU</a>
+<a href="#cart">CART</a>
+<a href="#checkout">ORDER</a>
+<a href="#location">LOCATION</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to Yummy Bites!</h2>
+<p>Delicious meals made with love and served with happiness.</p>
+
+<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+alt="Restaurant food">
+</section>
+
+<section class="section" id="foods">
+
+<h2 class="section-title">Our Vintage Menu</h2>
+
+<h2 style="text-align:center;margin-bottom:15px;">🍔 Foods</h2>
+<div class="menu" id="foodList"></div>
+
+<h2 style="text-align:center;margin:35px 0 15px;">🥤 Drinks</h2>
+<div class="menu" id="drinkList"></div>
+
+</section>
+
+<section class="section" id="cart">
+<h2 class="section-title">Shopping Cart</h2>
+
+<div class="panel">
+<div id="cartItems">Your cart is empty.</div>
+
+<div class="total">
+Total: ₱<span id="total">0.00</span>
+</div>
+
+<button onclick="clearCart()">Clear Cart</button>
+<button onclick="location.href='#checkout'">
+Proceed to Checkout
+</button>
+</div>
+</section>
+
+<section class="section" id="checkout">
+<h2 class="section-title">Customer Order Form</h2>
+
+<div class="panel">
+
+<form onsubmit="placeOrder(event)">
+
+<label>Customer Name</label>
+<input type="text" id="customer"
+placeholder="Enter your name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone"
+placeholder="Enter phone number" required>
+
+<label>Order Type</label>
+<select id="orderType" required>
+<option value="">Choose order type</option>
+<option>Dine-In</option>
+<option>Takeout</option>
+</select>
+
+<label>Payment Method</label>
+<select id="payment" required>
+<option value="">Choose payment method</option>
+<option>GCash</option>
+<option>Cash</option>
+<option>Card</option>
+</select>
+
+<label>Additional Notes</label>
+<textarea id="notes" rows="4"
+placeholder="Enter your special request"></textarea>
+
+<button type="submit">Confirm Order</button>
+
+</form>
+</div>
+</section>
+
+<section class="section" id="location">
+
+<h2 class="section-title">Find Our Restaurant</h2>
+
+<div class="panel location">
+<h3>Yummy Bites</h3>
+<p>Miagao, Iloilo, Philippines</p>
+<p>Owner: Harmee Lee</p>
+
+<iframe
+src="https://maps.google.com/maps?q=Miagao%20Church%20Iloilo&t=&z=14&ie=UTF8&iwloc=&output=embed"
+loading="lazy">
+</iframe>
+</div>
+
+</section>
+
+<footer>
+<h2>YUMMY BITES</h2>
+<p>Vintage Style Restaurant</p>
+<p>Owner: Harmee Lee</p>
+<p>Miagao, Iloilo, Philippines</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+/* SIGN IN FUNCTION */
+
+function signIn(event) {
+event.preventDefault();
+
+const username =
+document.getElementById("username").value.trim();
+
+const password =
+document.getElementById("password").value;
+
+if(username !== "" && password !== "") {
+
+document.getElementById("loginMessage").textContent =
+"Welcome, " + username + "!";
+
+document.getElementById("loginScreen").style.display = "none";
+
+alert("Welcome to Yummy Bites, " + username + "!");
+
+}
+}
+
+/* PRODUCTS */
+
+const products = [
+
+{name:"Classic Burger",price:99,category:"Food",image:"photo-1568901346375-23c9450c58cd"},
+{name:"Fried Chicken",price:120,category:"Food",image:"photo-1626082927389-6cd097cdc6ec"},
+{name:"Cheese Pizza",price:180,category:"Food",image:"photo-1513104890138-7c749659a591"},
+{name:"Spaghetti",price:100,category:"Food",image:"photo-1551892374-ecf8754cf8b0"},
+{name:"French Fries",price:65,category:"Food",image:"photo-1573080496219-bb080dd4f877"},
+{name:"Chicken Sandwich",price:95,category:"Food",image:"photo-1606755962773-d324e0a13086"},
+{name:"Pancit",price:90,category:"Food",image:"photo-1569718212165-3a8278d5f624"},
+{name:"Siomai",price:60,category:"Food",image:"photo-1563245372-f21724e3856d"},
+{name:"Chicken Adobo",price:130,category:"Food",image:"photo-1547592180-85f173990554"},
+{name:"Pork Sisig",price:145,category:"Food",image:"photo-1544025162-d76694265947"},
+{name:"Carbonara",price:120,category:"Food",image:"photo-1612874742237-6526221588e3"},
+{name:"Lasagna",price:150,category:"Food",image:"photo-1574894709920-11b28e7367e3"},
+{name:"Fish Fillet",price:130,category:"Food",image:"photo-1519708227418-c8fd9a32b7a2"},
+{name:"Chicken Wings",price:150,category:"Food",image:"photo-1527477396000-e27163b481c2"},
+{name:"Hotdog Sandwich",price:75,category:"Food",image:"photo-1612392062422-ef7b9f5c1a9c"},
+
+{name:"Milk Tea",price:65,category:"Drink",image:"photo-1558857563-b371033873b8"},
+{name:"Iced Coffee",price:65,category:"Drink",image:"photo-1461023058943-07fcbe16d735"},
+{name:"Mango Shake",price:65,category:"Drink",image:"photo-1546173159-315724a31696"},
+{name:"Orange Juice",price:50,category:"Drink",image:"photo-1600271886742-f049cd451bba"},
+{name:"Lemonade",price:45,category:"Drink",image:"photo-1513558161293-cdaf765edfd4"},
+{name:"Iced Chocolate",price:60,category:"Drink",image:"photo-1542990253-0b8be8e5f8f1"},
+{name:"Strawberry Shake",price:70,category:"Drink",image:"photo- strawberry"},
+{name:"Cucumber Juice",price:50,category:"Drink",image:"photo-1546173159-315724a31696"},
+{name:"Blue Lemonade",price:55,category:"Drink",image:"photo-1513558161293-cdaf765edfd4"},
+{name:"Bottled Water",price:25,category:"Drink",image:"photo-1523362628745-0c100150b504"}
+
+];
+
+let cart = [];
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts() {
+
+const foodList = document.getElementById("foodList");
+const drinkList = document.getElementById("drinkList");
+
+products.forEach((product,index) => {
+
+const imageURL = product.image.startsWith("photo-")
+? "https://images.unsplash.com/" + product.image + "?w=500"
+: "https://placehold.co/500x300?text=" +
+encodeURIComponent(product.name);
+
+const card = `
+<div class="food-card">
+
+<img src="${imageURL}"
+alt="${product.name}"
+onerror="this.src='https://placehold.co/500x300?text=Yummy+Bites'">
+
+<h3>${product.name}</h3>
+
+<p class="price">₱${product.price.toFixed(2)}</p>
+
+<button onclick="addToCart(${index})">
+Add to Cart
+</button>
+
+</div>
+`;
+
+if(product.category === "Food") {
+foodList.innerHTML += card;
+} else {
+drinkList.innerHTML += card;
+}
+
+});
+
+}
+
+/* CART */
+
+function addToCart(index) {
+
+const product = products[index];
+
+const found = cart.find(item => item.name === product.name);
+
+if(found) {
+found.quantity++;
+} else {
+cart.push({
+name:product.name,
+price:product.price,
+quantity:1
+});
+}
+
+updateCart();
+
+alert(product.name + " added to cart!");
+
+}
+
+function updateCart() {
+
+const container = document.getElementById("cartItems");
+let total = 0;
+
+if(cart.length === 0) {
+
+container.innerHTML = "Your cart is empty.";
+
+} else {
+
+container.innerHTML = "";
+
+cart.forEach((item,index) => {
+
+total += item.price * item.quantity;
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+<b>${item.name}</b><br>
+₱${item.price.toFixed(2)} × ${item.quantity}
+</div>
+
+<div>
+<button onclick="changeQuantity(${index},-1)">−</button>
+<button onclick="changeQuantity(${index},1)">+</button>
+<button onclick="removeItem(${index})">Remove</button>
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("total").textContent =
+total.toFixed(2);
+
+}
+
+function changeQuantity(index,amount) {
+
+cart[index].quantity += amount;
+
+if(cart[index].quantity <= 0) {
+cart.splice(index,1);
+}
+
+updateCart();
+
+}
+
+function removeItem(index) {
+cart.splice(index,1);
+updateCart();
+}
+
+function clearCart() {
+cart = [];
+updateCart();
+}
+
+/* CHECKOUT */
+
+function placeOrder(event) {
+
+event.preventDefault();
+
+if(cart.length === 0) {
+alert("Your cart is empty. Please select a menu item.");
+return;
+}
+
+const customer = document.getElementById("customer").value;
+const phone = document.getElementById("phone").value;
+const orderType = document.getElementById("orderType").value;
+const payment = document.getElementById("payment").value;
+const notes = document.getElementById("notes").value;
+
+const total = cart.reduce(
+(sum,item) => sum + item.price * item.quantity,0
+);
+
+const orderDetails = cart.map(item =>
+item.name + " x " + item.quantity
+).join("\n");
+
+alert(
+"YUMMY BITES - ORDER CONFIRMATION\n\n" +
+"Customer: " + customer +
+"\nPhone: " + phone +
+"\n\nOrder Items:\n" + orderDetails +
+"\n\nOrder Type: " + orderType +
+"\nPayment: " + payment +
+"\nTotal: ₱" + total.toFixed(2) +
+"\nNotes: " + notes +
+"\n\nThank you for ordering!"
+);
+
+cart = [];
+updateCart();
+event.target.reset();
+
+}
+
+displayProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>

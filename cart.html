@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yummy Bites - Cart</title>
+<link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍔YUMMY BITES</h1>
+    <p>Your Shopping Cart</p>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="Menu.html">MENU</a>
+    <a href="Cart.html">CART</a>
+</nav>
+
+<section class="cart-section">
+    <h2>🛒 Your Orders</h2>
+
+    <div id="cartItems"></div>
+
+    <h2 id="totalPrice">Total: ₱0.00</h2>
+
+    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+
+    <h2>Customer Information</h2>
+
+    <form id="checkoutForm">
+        <input type="text" id="customerName" placeholder="Customer Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <label>Order Type</label>
+        <select id="orderType" required>
+            <option value="Dine-In">Dine-In</option>
+            <option value="Takeout">Takeout</option>
+        </select>
+
+        <label>Payment Method</label>
+        <select id="payment" required>
+            <option value="Cash">Cash</option>
+            <option value="GCash">GCash</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <button type="submit" class="checkout-btn">
+            PROCEED TO CHECKOUT
+        </button>
+    </form>
+
+    <p id="orderMessage"></p>
+</section>
+
+<footer>
+    <p>Thank you for choosing Yummy Bites!</p>
+</footer>
+
+<script src="Script.js"></script>
+</body>
+</html>
